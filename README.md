@@ -12,11 +12,14 @@ Version web (navigateur, ordinateur et mobile) : https://ghostland-dev.github.io
 
 ## Installer et jouer
 
+Téléchargements : https://github.com/ghostland-dev/drone-arena-3d/releases/latest
+
 | Système | Fichier | Comment le lancer |
 |---|---|---|
-| Windows 10/11 (64 bits) | `Drone-Arena-3D-1.0.0-Windows-x64.zip` | Décompresser, puis lancer `Drone Arena 3D.exe`. Au premier lancement, Windows SmartScreen peut afficher « Windows a protégé votre ordinateur » : cliquer sur *Informations complémentaires* puis *Exécuter quand même*. |
-| macOS Apple Silicon (M1–M4) | `Drone-Arena-3D-1.0.0-mac-arm64.zip` | Décompresser, glisser l'app dans Applications. L'app n'est pas signée par Apple : si macOS la bloque, ouvrir le Terminal et taper `xattr -cr "/Applications/Drone Arena 3D.app"`, ou passer par *Réglages Système > Confidentialité et sécurité > Ouvrir quand même*. |
-| macOS Intel | `Drone-Arena-3D-1.0.0-mac-x64.zip` | Même chose que ci-dessus. |
+| Windows 10/11 (64 bits) | `Drone-Arena-3D-Setup-1.0.0-Windows-x64.exe` | Lancer l'installateur. Windows SmartScreen peut afficher « Windows a protégé votre ordinateur » : cliquer sur *Informations complémentaires* puis *Exécuter quand même*. |
+| Windows portable | `Drone-Arena-3D-1.0.0-Windows-x64.zip` | Décompresser, puis lancer `Drone Arena 3D.exe`. |
+| macOS Apple Silicon (M1–M4) | `Drone-Arena-3D-1.0.0-mac-arm64.dmg` (ou `.zip`) | Ouvrir le `.dmg`, glisser l'app dans Applications. L'app n'est pas signée par Apple : si macOS la bloque, ouvrir le Terminal et taper `xattr -cr "/Applications/Drone Arena 3D.app"`, ou passer par *Réglages Système > Confidentialité et sécurité > Ouvrir quand même*. |
+| macOS Intel | `Drone-Arena-3D-1.0.0-mac-x64.dmg` (ou `.zip`) | Même chose que ci-dessus. |
 | Linux (toutes distributions) | `Drone-Arena-3D-1.0.0-linux-x86_64.AppImage` | `chmod +x Drone-Arena-3D-*.AppImage` puis double-clic. |
 | Debian / Ubuntu | `Drone-Arena-3D-1.0.0-linux-amd64.deb` | `sudo apt install ./Drone-Arena-3D-1.0.0-linux-amd64.deb` |
 
