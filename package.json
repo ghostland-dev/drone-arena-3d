@@ -1,0 +1,98 @@
+{
+  "name": "drone-arena-3d",
+  "productName": "Drone Arena 3D",
+  "version": "1.0.0",
+  "description": "Drone Arena 3D \u2014 jeu de combat de drones en 3D. D\u00e9velopp\u00e9 par l'ing\u00e9nieur logiciel Ismail MOUYAHADA.",
+  "author": {
+    "name": "Ismail MOUYAHADA",
+    "email": "ismail.mouyahada1@viacesi.fr"
+  },
+  "homepage": "https://github.com/ghostland-dev",
+  "license": "UNLICENSED",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "prepare-game": "node scripts/prepare-game.js",
+    "dist": "npm run prepare-game && electron-builder --publish never",
+    "dist:win": "npm run prepare-game && electron-builder --win --publish never",
+    "dist:mac": "npm run prepare-game && electron-builder --mac --publish never",
+    "dist:linux": "npm run prepare-game && electron-builder --linux --publish never"
+  },
+  "build": {
+    "appId": "dev.ghostland.dronearena3d",
+    "productName": "Drone Arena 3D",
+    "copyright": "\u00a9 2026 Ismail MOUYAHADA",
+    "artifactName": "Drone-Arena-3D-${version}-${os}-${arch}.${ext}",
+    "files": [
+      "main.js",
+      "game/**/*",
+      "build/icon.png"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "Drone-Arena-3D-${version}-Windows-x64.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Drone Arena 3D",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "artifactName": "Drone-Arena-3D-Setup-${version}-Windows-x64.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "icon": "build/icon.icns",
+      "category": "public.app-category.action-games"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "category": "Game",
+      "synopsis": "Combat de drones en 3D",
+      "maintainer": "Ismail MOUYAHADA <ismail.mouyahada1@viacesi.fr>"
+    }
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "@fontsource/orbitron": "^5.3.1",
+    "electron": "^45.7.0",
+    "electron-builder --publish never": "^26.18.0",
+    "three": "^0.128.0"
+  }
+}
