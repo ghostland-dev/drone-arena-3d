@@ -1,56 +1,56 @@
 # Drone Arena 3D
 
-Jeu de combat de drones en 3D : 7 zones de guerre, monstres, boss, compétences, musique dynamique.
-Disponible en français et en anglais, au clavier/souris, à la manette et sur écran tactile.
+A 3D drone combat game with seven war zones, monsters, bosses, skills and dynamic music. It is available in English and French, and works with a keyboard and mouse, a gamepad or a touch screen.
 
-**Développé par l'ingénieur logiciel Ismail MOUYAHADA** · Developed by software engineer Ismail MOUYAHADA
-© 2026 Ismail MOUYAHADA — https://github.com/ghostland-dev
+**[Play in the browser](https://ghostland-dev.github.io/drone-arena-3d/)**
 
-## Jouer en ligne
+![Drone Arena 3D](docs/screenshot.png)
 
-Version web (navigateur, ordinateur et mobile) : https://ghostland-dev.github.io/drone-arena-3d/
+## Download
 
-## Installer et jouer
+The desktop versions work offline. Get them from the [latest release](https://github.com/ghostland-dev/drone-arena-3d/releases/latest).
 
-Téléchargements : https://github.com/ghostland-dev/drone-arena-3d/releases/latest
+| System | File | How to start |
+|--------|------|--------------|
+| Windows 10 and 11 | `Drone-Arena-3D-Setup-1.0.0-Windows-x64.exe` | Run the installer. If SmartScreen shows a warning, choose *More info*, then *Run anyway*. |
+| Windows, portable | `Drone-Arena-3D-1.0.0-Windows-x64.zip` | Unzip it and start `Drone Arena 3D.exe`. |
+| macOS, Apple Silicon | `Drone-Arena-3D-1.0.0-mac-arm64.dmg` | Drag the app to Applications. |
+| macOS, Intel | `Drone-Arena-3D-1.0.0-mac-x64.dmg` | Drag the app to Applications. |
+| Linux, any distribution | `Drone-Arena-3D-1.0.0-linux-x86_64.AppImage` | Run `chmod +x` on the file, then open it. |
+| Debian and Ubuntu | `Drone-Arena-3D-1.0.0-linux-amd64.deb` | `sudo apt install ./Drone-Arena-3D-1.0.0-linux-amd64.deb` |
 
-| Système | Fichier | Comment le lancer |
-|---|---|---|
-| Windows 10/11 (64 bits) | `Drone-Arena-3D-Setup-1.0.0-Windows-x64.exe` | Lancer l'installateur. Windows SmartScreen peut afficher « Windows a protégé votre ordinateur » : cliquer sur *Informations complémentaires* puis *Exécuter quand même*. |
-| Windows portable | `Drone-Arena-3D-1.0.0-Windows-x64.zip` | Décompresser, puis lancer `Drone Arena 3D.exe`. |
-| macOS Apple Silicon (M1–M4) | `Drone-Arena-3D-1.0.0-mac-arm64.dmg` (ou `.zip`) | Ouvrir le `.dmg`, glisser l'app dans Applications. L'app n'est pas signée par Apple : si macOS la bloque, ouvrir le Terminal et taper `xattr -cr "/Applications/Drone Arena 3D.app"`, ou passer par *Réglages Système > Confidentialité et sécurité > Ouvrir quand même*. |
-| macOS Intel | `Drone-Arena-3D-1.0.0-mac-x64.dmg` (ou `.zip`) | Même chose que ci-dessus. |
-| Linux (toutes distributions) | `Drone-Arena-3D-1.0.0-linux-x86_64.AppImage` | `chmod +x Drone-Arena-3D-*.AppImage` puis double-clic. |
-| Debian / Ubuntu | `Drone-Arena-3D-1.0.0-linux-amd64.deb` | `sudo apt install ./Drone-Arena-3D-1.0.0-linux-amd64.deb` |
+The builds are not signed. If macOS blocks the app, open *System Settings > Privacy & Security* and choose *Open Anyway*.
 
-Touche **F11** : plein écran. Le jeu fonctionne entièrement hors ligne.
+Press **F11** for full screen.
 
-## Compiler soi-même
+## Build it yourself
 
 ```bash
+git clone https://github.com/ghostland-dev/drone-arena-3d.git
+cd drone-arena-3d
 npm install
-npm start            # lancer en développement
-npm run dist:linux   # AppImage + .deb
+npm start            # run in development
+npm run dist:linux   # AppImage and .deb
 npm run dist:win     # Windows
-npm run dist:mac     # macOS (sur un Mac)
+npm run dist:mac     # macOS, on a Mac
 ```
 
-Le jeu lui-même est dans `src/index.html`. `npm run prepare-game` le copie dans `game/` et remplace les liens CDN par des fichiers locaux.
+The game is in `src/index.html`. `npm run prepare-game` copies it to `game/` and replaces the CDN links with local files.
 
-## Compilation automatique (GitHub Actions)
+## Releases
 
-Créer un tag pour lancer la compilation des versions bureau :
+A version tag starts the `release.yml` workflow. It builds on Windows, macOS and Linux runners, then attaches the files to a GitHub release:
 
 ```bash
 git tag v1.0.0 && git push origin v1.0.0
 ```
 
-Le workflow `.github/workflows/release.yml` compile sur de vraies machines Windows, macOS et Linux
-et publie un installateur Windows (`Setup.exe`), des `.dmg` macOS, l'AppImage et le `.deb` dans une Release GitHub.
-Pour supprimer les avertissements de sécurité, ajouter un certificat de signature (Windows) et un compte
-Apple Developer (macOS) dans les secrets du dépôt — voir les commentaires du workflow.
+The `pages.yml` workflow publishes the browser version at each push to `main`.
 
-## Version web (GitHub Pages)
+## Author
 
-Le workflow `.github/workflows/pages.yml` publie `src/index.html` sur GitHub Pages à chaque push sur `main`.
-Activer une fois : *Settings > Pages > Source : GitHub Actions*.
+**Ismail Mouyahada**, software and DevOps engineer
+
+- [GitHub](https://github.com/ghostland-dev)
+- [LinkedIn](https://www.linkedin.com/in/ismail-mouyahada/)
+- [Website](https://www.ismail-mouyahada.com)
